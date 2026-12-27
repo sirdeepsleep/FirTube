@@ -25,6 +25,7 @@ import java.util.Arrays;
 public class SecurityActivity extends Activity {
 
 	private Button EmergencyWipeButton; 
+	private Button incButton; 
     private SharedPreferences bfuPrefs;
     private EditText passwordInput;
     private TextView instructionText;
@@ -91,6 +92,19 @@ public class SecurityActivity extends Activity {
         });
         layout.addView(EmergencyWipeButton);
 
+		incButton = new Button(this);
+        incButton.setBackgroundColor(0xFF00FF00);
+        incButton.setTextColor(0xFF000000);    
+		incButton.setText("Incognito mode");		
+		incButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(SecurityActivity.this, fir.tube.inco.MainActivity.class);
+                startActivity(intent);
+            }
+        });
+        layout.addView(incButton);
+
 		int screenHeight = getResources().getDisplayMetrics().heightPixels;
         int spacerHeight = (int) (screenHeight * 0.03);
         View spacer = new View(this);
@@ -152,10 +166,7 @@ public class SecurityActivity extends Activity {
                 instructionText.setText("Set Data Wipe Password for the app\n");
                 actionButton.setText("Finish Setup");
             } else {
-                bfuPrefs.edit()
-                        .putString("pass_hash", tempMainHash)
-                        .putString("duress_hash", hashed)
-                        .apply();
+                bfuPrefs.edit().putString("pass_hash", tempMainHash).putString("duress_hash", hashed).commit();
                 isSetupMode = false;
                 checkState();
             }
@@ -197,7 +208,5 @@ public class SecurityActivity extends Activity {
         if (record == null || record.isEmpty()) return false;
         return argonVerify(input, record);
     }
-
-
     
 }
