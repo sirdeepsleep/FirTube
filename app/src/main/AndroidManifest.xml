@@ -15,23 +15,40 @@
 		android:extractNativeLibs="false"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
 
-		<activity-alias
-		android:name=".TransactionActivityAlias" 
-		android:exported="true"
-        android:targetActivity=".TransactionActivity">
-          <intent-filter>
-             <action android:name="android.intent.action.MAIN" />
-             <category android:name="android.intent.category.LAUNCHER" />
-          </intent-filter>
-        </activity-alias>
+		<service 
+            android:name=".inco.YTService"
+            android:exported="false"
+			android:process=":inco"
+			android:foregroundServiceType="specialUse">
+            <property 
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Background_WebView"/>
+		</service>
+
+		<activity android:name=".inco.ZeroActivity"
+            android:exported="false"
+			android:process=":inco"
+			android:launchMode="singleInstance"
+		    android:screenOrientation="portrait"/>
 		
+        <activity android:name=".inco.MainActivity"
+            android:exported="false"
+			android:process=":inco"
+			android:launchMode="singleInstance"
+			android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"/>
+
 		<activity
             android:name=".TransactionActivity"
-			android:exported="false"
+			android:exported="true"
 			android:process=":transaction"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:excludeFromRecents="true"/>
+			android:excludeFromRecents="true">
+		<intent-filter>
+             <action android:name="android.intent.action.MAIN" />
+             <category android:name="android.intent.category.LAUNCHER" />
+          </intent-filter>
+        </activity>
 		
         <activity
             android:name=".SecurityActivity"
