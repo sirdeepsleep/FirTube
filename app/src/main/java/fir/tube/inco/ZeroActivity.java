@@ -10,22 +10,9 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.graphics.Color;
-import android.app.ActivityManager;
 import android.content.Context;
 
 public class ZeroActivity extends Activity {
-
-	private boolean isAppForeground() {
-    ActivityManager am = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-    java.util.List<ActivityManager.RunningAppProcessInfo> procs = am.getRunningAppProcesses();
-    if (procs == null) return false;
-    for (ActivityManager.RunningAppProcessInfo p : procs) {
-        if (p.processName.equals(getPackageName())) {
-            return p.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND;
-        }
-    }
-    return false;
-    }
 	
     static boolean BlockUnknownLinksAndProtocols = true;   
     static boolean rep = true;
